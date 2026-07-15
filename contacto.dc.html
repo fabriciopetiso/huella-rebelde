@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: 0.8; }
+    ::selection { background: oklch(32% 0.11 25); color: oklch(98% 0.01 70); }
+  </style>
+</helmet>
+
+<div style="margin:0; font-family:'Work Sans',sans-serif; background:oklch(97% 0.012 70); color:oklch(22% 0.02 50); overflow-x:hidden; min-height:100vh; display:flex; flex-direction:column;">
+
+  <!-- NAV -->
+  <header style="position:sticky; top:0; z-index:50; background:oklch(97% 0.012 70 / 0.94); backdrop-filter:blur(10px); border-bottom:1px solid oklch(87% 0.02 60);">
+    <div style="max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+      <a href="index.dc.html" style="display:flex; flex-direction:column; line-height:1;">
+        <span style="font-family:'Caveat',cursive; font-weight:700; font-size:30px; color:oklch(32% 0.11 25);">Huella Rebelde</span>
+        <span style="font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:oklch(45% 0.03 40); margin-top:2px;">Vino natural · Traslasierra</span>
+      </a>
+
+      <nav style="display:{{ navDisplay }}; align-items:center; gap:34px; font-size:15px; letter-spacing:0.02em;">
+        <a href="index.dc.html">Inicio</a>
+        <a href="index.dc.html#vinos">Vinos</a>
+        <a href="nosotros.dc.html">Nosotros</a>
+        <a href="contacto.dc.html" style="font-weight:600; color:oklch(32% 0.11 25);">Contacto</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:{{ navDisplay }}; align-items:center; gap:8px; background:oklch(32% 0.11 25); color:oklch(98% 0.01 70); padding:11px 22px; border-radius:2px; font-size:14px; font-weight:500; white-space:nowrap;">
+          <span>Reservar</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button onClick="{{ toggleMenu }}" aria-label="Menú" style="display:{{ toggleDisplay }}; background:none; border:1px solid oklch(60% 0.02 50); border-radius:2px; width:44px; height:44px; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="font-size:20px; line-height:1;">{{ menuIcon }}</span>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; padding:8px 24px 22px; gap:4px; border-top:1px solid oklch(88% 0.02 60);">
+        <a href="index.dc.html" style="padding:12px 4px;">Inicio</a>
+        <a href="index.dc.html#vinos" style="padding:12px 4px;">Vinos</a>
+        <a href="nosotros.dc.html" style="padding:12px 4px;">Nosotros</a>
+        <a href="contacto.dc.html" style="font-weight:600; padding:12px 4px; color:oklch(32% 0.11 25);">Contacto</a>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:oklch(32% 0.11 25); color:oklch(98% 0.01 70); padding:15px 18px; border-radius:2px; text-align:center; font-weight:500; margin-top:10px;">Reservar por WhatsApp</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- CONTACTO -->
+  <section style="flex:1; display:flex; align-items:center;">
+    <div style="max-width:1200px; margin:0 auto; padding:90px 24px; width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:70px; align-items:center;">
+      <div>
+        <p style="font-size:13px; letter-spacing:0.28em; text-transform:uppercase; color:oklch(45% 0.05 30); margin:0 0 14px;">Contacto</p>
+        <h1 style="font-family:'Playfair Display',serif; font-size:clamp(34px,5vw,52px); font-weight:600; margin:0 0 20px; line-height:1.1;">Reservá tu botella o escribinos tus dudas.</h1>
+        <p style="font-size:17px; line-height:1.75; color:oklch(35% 0.02 50); margin:0 0 40px; max-width:48ch;">Producción limitada, hecha a mano en Traslasierra. Respondemos personalmente por WhatsApp e Instagram.</p>
+
+        <div style="display:flex; flex-direction:column; gap:16px; max-width:440px;">
+          <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:oklch(32% 0.11 25); color:oklch(98% 0.01 70); padding:24px 28px; border-radius:2px; display:flex; flex-direction:column; gap:4px;">
+            <span style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; opacity:0.8;">WhatsApp — respuesta rápida</span>
+            <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">+54 9 3544 43-2400</span>
+          </a>
+          <a href="https://www.instagram.com/huellarebelde/" target="_blank" rel="noopener" style="background:oklch(93.5% 0.015 60); border:1px solid oklch(85% 0.02 60); padding:24px 28px; border-radius:2px; display:flex; flex-direction:column; gap:4px;">
+            <span style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:oklch(50% 0.02 50);">Instagram — novedades y cosechas</span>
+            <span style="font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">@huellarebelde</span>
+          </a>
+        </div>
+
+        <p style="margin:36px 0 0; font-size:14px; color:oklch(50% 0.02 50);">Valle de Traslasierra, Córdoba, Argentina.</p>
+      </div>
+
+      <div>
+        <img src="uploads/huella%20rebelde/barril-botellas-crop.jpg" alt="Botellas de Huella Rebelde en la bodega" style="width:100%; height:520px; object-fit:cover; border-radius:2px;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:64px 24px 40px; background:oklch(97% 0.012 70);">
+    <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; border-top:1px solid oklch(88% 0.02 60); padding-top:40px;">
+      <div>
+        <p style="font-family:'Caveat',cursive; font-weight:700; font-size:28px; color:oklch(32% 0.11 25); margin:0 0 10px;">Huella Rebelde</p>
+        <p style="font-size:14px; line-height:1.7; color:oklch(45% 0.02 50); margin:0; max-width:34ch;">Vino natural agroecológico del valle de Traslasierra, Córdoba, Argentina.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+        <p style="margin:0 0 4px; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:oklch(50% 0.02 50); font-weight:600;">Navegación</p>
+        <a href="index.dc.html">Inicio</a>
+        <a href="index.dc.html#vinos">Vinos</a>
+        <a href="nosotros.dc.html">Nosotros</a>
+        <a href="contacto.dc.html">Contacto</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+        <p style="margin:0 0 4px; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:oklch(50% 0.02 50); font-weight:600;">Contacto</p>
+        <a href="{{ waLink }}" target="_blank" rel="noopener">WhatsApp · +54 9 3544 43-2400</a>
+        <a href="https://www.instagram.com/huellarebelde/" target="_blank" rel="noopener">Instagram · @huellarebelde</a>
+        <p style="margin:0; color:oklch(45% 0.02 50);">Traslasierra, Córdoba</p>
+      </div>
+    </div>
+    <div style="max-width:1200px; margin:40px auto 0; border-top:1px solid oklch(88% 0.02 60); padding-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:12px; color:oklch(55% 0.02 50);">
+      <p style="margin:0;">© {{ year }} Huella Rebelde. Todos los derechos reservados.</p>
+      <p style="margin:0;">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, isMobile: false };
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  checkWidth = () => {
+    const isMobile = window.innerWidth < 820;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile, menuOpen: false });
+  };
+
+  componentDidMount() {
+    this.checkWidth();
+    window.addEventListener('resize', this.checkWidth);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.checkWidth);
+  }
+
+  renderVals() {
+    const isMobile = this.state.isMobile;
+    return {
+      menuOpen: this.state.menuOpen,
+      menuIcon: this.state.menuOpen ? '✕' : '☰',
+      toggleMenu: this.toggleMenu,
+      navDisplay: isMobile ? 'none' : 'flex',
+      toggleDisplay: isMobile ? 'flex' : 'none',
+      waLink: 'https://wa.me/5493544432400?text=' + encodeURIComponent('Hola! Quiero consultar sobre Huella Rebelde.'),
+      year: new Date().getFullYear()
+    };
+  }
+}
+
+</script>
+</body>
+</html>

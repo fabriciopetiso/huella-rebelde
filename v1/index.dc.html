@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: 0.75; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</helmet>
+
+<div style="margin:0; font-family:'Work Sans',sans-serif; background:oklch(97% 0.012 70); color:oklch(22% 0.02 50); overflow-x:hidden;">
+
+  <!-- NAV -->
+  <header style="position:sticky; top:0; z-index:50; background:oklch(97% 0.012 70 / 0.92); backdrop-filter:blur(8px); border-bottom:1px solid oklch(85% 0.02 60);">
+    <div style="max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+      <a href="index.dc.html" style="font-family:'Caveat',cursive; font-weight:700; font-size:32px; color:oklch(32% 0.11 25); line-height:1;">Huella Rebelde</a>
+
+      <nav style="display:{{ navDisplay }}; align-items:center; gap:32px; font-size:15px; letter-spacing:0.02em;">
+        <a href="index.dc.html" style="font-weight:600; border-bottom:2px solid oklch(32% 0.11 25); padding-bottom:2px;">Inicio</a>
+        <a href="nosotros.dc.html">Nosotros</a>
+        <a href="contacto.dc.html">Contacto</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:{{ navDisplay }}; background:oklch(32% 0.11 25); color:oklch(98% 0.01 70); padding:10px 20px; border-radius:2px; font-size:14px; font-weight:500; white-space:nowrap;">Reservar por WhatsApp</a>
+        <button onClick="{{ toggleMenu }}" aria-label="Menú" style="display:{{ toggleDisplay }}; background:none; border:1px solid oklch(60% 0.02 50); border-radius:2px; width:40px; height:40px; align-items:center; justify-content:center; cursor:pointer;">
+          <span style="font-size:20px; line-height:1;">{{ menuIcon }}</span>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; padding:8px 24px 20px; gap:14px; border-top:1px solid oklch(88% 0.02 60);">
+        <a href="index.dc.html" style="font-weight:600;">Inicio</a>
+        <a href="nosotros.dc.html">Nosotros</a>
+        <a href="contacto.dc.html">Contacto</a>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:oklch(32% 0.11 25); color:oklch(98% 0.01 70); padding:12px 18px; border-radius:2px; text-align:center; font-weight:500;">Reservar por WhatsApp</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative; min-height:88vh; display:flex; align-items:flex-end;">
+    <img src="uploads/huella%20rebelde/484679478_10237710731014324_5441114023846638619_n.jpg" alt="Viñedo en el valle de Traslasierra" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;" />
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, oklch(20% 0.03 50 / 0.15) 0%, oklch(15% 0.03 40 / 0.55) 65%, oklch(12% 0.03 40 / 0.8) 100%); z-index:1;"></div>
+    <div style="position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:120px 24px 72px; width:100%; color:oklch(98% 0.01 70);">
+      <p style="font-family:'Caveat',cursive; font-size:22px; letter-spacing:0.04em; color:oklch(90% 0.03 70); margin:0 0 6px;">Vino natural &middot; Traslasierra, Córdoba</p>
+      <h1 style="font-family:'Playfair Display',serif; font-size:clamp(42px,7vw,80px); font-weight:600; margin:0 0 20px; line-height:1.05; max-width:16ch;">Una huella que no se borra.</h1>
+      <p style="font-size:18px; line-height:1.6; max-width:52ch; font-weight:300; color:oklch(94% 0.01 70); margin:0 0 32px;">Malbec agroecológico, elaborado a mano con la mínima intervención posible. Sin sulfitos, sin agregados, sin promesas iguales en cada copa.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px;">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:oklch(98% 0.01 70); color:oklch(22% 0.02 50); padding:15px 28px; border-radius:2px; font-weight:600; font-size:15px;">Reservar tu botella</a>
+        <a href="nosotros.dc.html" style="border:1px solid oklch(85% 0.02 70 / 0.6); padding:15px 28px; border-radius:2px; font-weight:500; font-size:15px;">Conocé la historia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILOSOFIA / QUOTE -->
+  <section style="max-width:1180px; margin:0 auto; padding:110px 24px 90px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:64px; align-items:center;">
+    <img src="uploads/huella%20rebelde/barril-botellas-crop.jpg" alt="Botellas de Huella Rebelde en la bodega" style="width:100%; height:480px; object-fit:cover; border-radius:2px;" />
+    <div>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(22px,2.8vw,30px); line-height:1.5; color:oklch(28% 0.03 50); margin:0;">
+        "No es un vino para cualquiera. Y eso, justamente, es su mayor virtud. No lo vas a elegir por una etiqueta llamativa ni por una moda. Lo vas a elegir porque buscás algo real."
+      </p>
+      <div style="width:52px; height:2px; background:oklch(32% 0.11 25); margin:32px 0 0;"></div>
+    </div>
+  </section>
+
+  <!-- FICHA TECNICA -->
+  <section style="background:oklch(94% 0.015 60); padding:90px 24px;">
+    <div style="max-width:1180px; margin:0 auto;">
+      <p style="font-family:'Caveat',cursive; font-size:22px; color:oklch(32% 0.11 25); margin:0 0 4px;">Lo esencial</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,42px); font-weight:600; margin:0 0 48px; max-width:20ch;">Ficha del vino</h2>
+
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:oklch(85% 0.02 60); border:1px solid oklch(85% 0.02 60);">
+        <div style="background:oklch(94% 0.015 60); padding:32px 28px;">
+          <p style="margin:0 0 8px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Varietal</p>
+          <p style="margin:0; font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">Malbec</p>
+        </div>
+        <div style="background:oklch(94% 0.015 60); padding:32px 28px;">
+          <p style="margin:0 0 8px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Procedencia</p>
+          <p style="margin:0; font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">Traslasierra, Córdoba</p>
+        </div>
+        <div style="background:oklch(94% 0.015 60); padding:32px 28px;">
+          <p style="margin:0 0 8px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Alcohol</p>
+          <p style="margin:0; font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">13.6% – 14.7% vol.</p>
+        </div>
+        <div style="background:oklch(94% 0.015 60); padding:32px 28px;">
+          <p style="margin:0 0 8px; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Guarda</p>
+          <p style="margin:0; font-family:'Playfair Display',serif; font-size:22px; font-weight:600;">Hasta 3 años</p>
+        </div>
+      </div>
+      <p style="margin:28px 0 0; font-size:15px; color:oklch(40% 0.02 50);">No contiene sulfitos ni agregados químicos. Puede contener sólidos naturales de la uva — es parte de su carácter vivo.</p>
+    </div>
+  </section>
+
+  <!-- NUESTROS VINOS -->
+  <section style="max-width:1180px; margin:0 auto; padding:100px 24px 20px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:56px; align-items:center; margin-bottom:56px;">
+      <div>
+        <p style="font-family:'Caveat',cursive; font-size:22px; color:oklch(32% 0.11 25); margin:0 0 4px;">Nuestros vinos</p>
+        <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,3.6vw,38px); font-weight:600; margin:0 0 20px; line-height:1.15;">Cada temporada, una etiqueta distinta.</h2>
+        <p style="font-size:16px; line-height:1.75; color:oklch(32% 0.02 50); margin:0;">Trabajamos pequeños lotes de producción agroecológica y biodinámica. Según la cosecha y el viñedo, cada vino tiene su propio carácter — pero todos comparten la misma filosofía: mínima intervención, sin sulfitos, sin agregados.</p>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <img src="https://culturaalimentaria.com.ar/wp-content/uploads/media_library_export-cultura_alimentaria-2026_05_28_03_51_26/Vino-Malbec-Huella-Rebelde.webp" alt="Botella de Malbec Huella Rebelde" style="max-height:360px; width:auto; object-fit:contain;" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:28px; margin-bottom:100px;">
+      <div style="border:1px solid oklch(85% 0.02 60); border-radius:2px; overflow:hidden;">
+        <div style="height:220px; background:repeating-linear-gradient(135deg, oklch(90% 0.02 60), oklch(90% 0.02 60) 10px, oklch(86% 0.02 60) 10px, oklch(86% 0.02 60) 20px); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:monospace; font-size:13px; color:oklch(45% 0.02 50); text-align:center; padding:0 20px;">[ foto de botella — ejemplo ]</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="margin:0 0 6px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Ejemplo</p>
+          <p style="margin:0 0 8px; font-family:'Playfair Display',serif; font-size:20px; font-weight:600;">Nombre del vino 1</p>
+          <p style="margin:0; font-size:14px; line-height:1.6; color:oklch(40% 0.02 50);">Varietal · cosecha · breve descripción del perfil de este vino.</p>
+        </div>
+      </div>
+      <div style="border:1px solid oklch(85% 0.02 60); border-radius:2px; overflow:hidden;">
+        <div style="height:220px; background:repeating-linear-gradient(135deg, oklch(90% 0.02 60), oklch(90% 0.02 60) 10px, oklch(86% 0.02 60) 10px, oklch(86% 0.02 60) 20px); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:monospace; font-size:13px; color:oklch(45% 0.02 50); text-align:center; padding:0 20px;">[ foto de botella — ejemplo ]</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="margin:0 0 6px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Ejemplo</p>
+          <p style="margin:0 0 8px; font-family:'Playfair Display',serif; font-size:20px; font-weight:600;">Nombre del vino 2</p>
+          <p style="margin:0; font-size:14px; line-height:1.6; color:oklch(40% 0.02 50);">Varietal · cosecha · breve descripción del perfil de este vino.</p>
+        </div>
+      </div>
+      <div style="border:1px solid oklch(85% 0.02 60); border-radius:2px; overflow:hidden;">
+        <div style="height:220px; background:repeating-linear-gradient(135deg, oklch(90% 0.02 60), oklch(90% 0.02 60) 10px, oklch(86% 0.02 60) 10px, oklch(86% 0.02 60) 20px); display:flex; align-items:center; justify-content:center;">
+          <span style="font-family:monospace; font-size:13px; color:oklch(45% 0.02 50); text-align:center; padding:0 20px;">[ foto de botella — ejemplo ]</span>
+        </div>
+        <div style="padding:24px;">
+          <p style="margin:0 0 6px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(45% 0.03 40);">Ejemplo</p>
+          <p style="margin:0 0 8px; font-family:'Playfair Display',serif; font-size:20px; font-weight:600;">Nombre del vino 3</p>
+          <p style="margin:0; font-size:14px; line-height:1.6; color:oklch(40% 0.02 50);">Varietal · cosecha · breve descripción del perfil de este vino.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section style="max-width:1180px; margin:0 auto; padding:0 24px 110px; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:64px; align-items:center;">
+    <div>
+      <img src="uploads/huella%20rebelde/484275492_10237710733894396_449133797020578225_n.jpg" alt="Prensa y bodega artesanal" style="width:100%; height:460px; object-fit:cover; border-radius:2px;" />
+    </div>
+    <div>
+      <p style="font-family:'Caveat',cursive; font-size:22px; color:oklch(32% 0.11 25); margin:0 0 4px;">Cómo lo hacemos</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,3.6vw,38px); font-weight:600; margin:0 0 24px; line-height:1.15;">Agroecológico, biodinámico, honesto.</h2>
+      <p style="font-size:16px; line-height:1.75; color:oklch(32% 0.02 50); margin:0 0 18px;">Viñedos trabajados con mirada agroecológica y biodinámica, cuidando el suelo y el ciclo natural de la vid. En todo el proceso gobierna la mínima intervención posible: dejamos que la uva diga lo que el año quiso decir.</p>
+      <p style="font-size:16px; line-height:1.75; color:oklch(32% 0.02 50); margin:0;">Sin sulfitos ni ningún otro agregado químico. Cada botella es distinta porque está viva: evoluciona, cambia, crece con el tiempo. No promete siempre lo mismo — promete verdad.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:oklch(24% 0.06 30); color:oklch(97% 0.01 70); padding:100px 24px; text-align:center;">
+    <div style="max-width:640px; margin:0 auto;">
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,40px); font-weight:600; margin:0 0 18px;">Reservá tu botella</h2>
+      <p style="font-size:16px; line-height:1.7; color:oklch(90% 0.015 60); margin:0 0 36px;">Producción limitada, hecha a mano en Traslasierra. Escribinos por WhatsApp o seguinos en Instagram para enterarte de las próximas cosechas.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center;">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="background:oklch(97% 0.01 70); color:oklch(24% 0.06 30); padding:16px 30px; border-radius:2px; font-weight:600; font-size:15px;">Escribir por WhatsApp</a>
+        <a href="https://www.instagram.com/huellarebelde/" target="_blank" rel="noopener" style="border:1px solid oklch(80% 0.02 60 / 0.5); padding:16px 30px; border-radius:2px; font-weight:500; font-size:15px;">@huellarebelde</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding:56px 24px 40px; background:oklch(97% 0.012 70);">
+    <div style="max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; border-top:1px solid oklch(88% 0.02 60); padding-top:36px;">
+      <div>
+        <p style="font-family:'Caveat',cursive; font-weight:700; font-size:26px; color:oklch(32% 0.11 25); margin:0 0 8px;">Huella Rebelde</p>
+        <p style="font-size:14px; color:oklch(45% 0.02 50); margin:0; max-width:32ch;">Vino natural agroecológico de Traslasierra, Córdoba.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:14px;">
+        <a href="index.dc.html">Inicio</a>
+        <a href="nosotros.dc.html">Nosotros</a>
+        <a href="contacto.dc.html">Contacto</a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:14px;">
+        <a href="{{ waLink }}" target="_blank" rel="noopener">+54 9 3544 43-2400</a>
+        <a href="https://www.instagram.com/huellarebelde/" target="_blank" rel="noopener">@huellarebelde</a>
+      </div>
+    </div>
+    <p style="max-width:1180px; margin:32px auto 0; font-size:12px; color:oklch(55% 0.02 50);">© {{ year }} Huella Rebelde. Todos los derechos reservados.</p>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false, isMobile: false };
+
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+
+  checkWidth = () => {
+    const isMobile = window.innerWidth < 760;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile, menuOpen: false });
+  };
+
+  componentDidMount() {
+    this.checkWidth();
+    window.addEventListener('resize', this.checkWidth);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.checkWidth);
+  }
+
+  renderVals() {
+    const isMobile = this.state.isMobile;
+    return {
+      menuOpen: this.state.menuOpen,
+      menuIcon: this.state.menuOpen ? '✕' : '☰',
+      toggleMenu: this.toggleMenu,
+      navDisplay: isMobile ? 'none' : 'flex',
+      toggleDisplay: isMobile ? 'flex' : 'none',
+      waLink: 'https://wa.me/5493544432400?text=' + encodeURIComponent('Hola! Quiero reservar una botella de Huella Rebelde.'),
+      year: new Date().getFullYear()
+    };
+  }
+}
+
+</script>
+</body>
+</html>
